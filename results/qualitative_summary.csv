@@ -1,0 +1,37 @@
+image,setting,num_detections,infer_time_s,top_detections
+01_bus,standard,8,1.365,"bus(0.95), person(0.94), person(0.92), person(0.92), person(0.79)"
+01_bus,fine_grained,3,1.302,"glasses(0.65), glasses(0.25), hand(0.21)"
+01_bus,referring,5,1.254,"white bus on street(1.00), person wearing a tie(0.52), person wearing a tie(0.50), person wearing a tie(0.30), person wearing a tie(0.25)"
+02_zidane,standard,4,1.33,"person(0.95), person(0.92), tie(0.85), tie(0.67)"
+02_zidane,fine_grained,0,1.125,
+02_zidane,referring,6,1.08,"person wearing a tie(0.90), person wearing a tie(0.73), person wearing a tie(0.54), person wearing a tie(0.52), person wearing a tie(0.45)"
+03_coco_000000000139,standard,17,1.447,"tv(0.94), chair(0.84), person(0.82), dining table(0.78), potted plant(0.75)"
+03_coco_000000000139,fine_grained,4,1.155,"lamp(0.88), lamp(0.82), lamp(0.22), lamp(0.21)"
+03_coco_000000000139,referring,2,1.193,"wooden dining table(0.97), wooden dining table(0.87)"
+04_coco_000000000285,standard,1,1.644,bear(0.94)
+04_coco_000000000285,fine_grained,1,1.539,head(0.32)
+04_coco_000000000285,referring,1,1.891,brown bear(0.66)
+05_coco_000000000632,standard,4,1.384,"potted plant(0.89), potted plant(0.85), bed(0.84), chair(0.80)"
+05_coco_000000000632,fine_grained,2,1.598,"lamp(0.91), pillow(0.69)"
+05_coco_000000000632,referring,0,1.245,
+06_coco_000000000724,standard,1,1.228,stop sign(0.97)
+06_coco_000000000724,fine_grained,0,1.301,
+06_coco_000000000724,referring,1,1.245,white bus on street(0.28)
+07_coco_000000000776,standard,0,1.264,
+07_coco_000000000776,fine_grained,0,1.179,
+07_coco_000000000776,referring,0,1.685,
+08_coco_000000000785,standard,2,1.23,"person(0.96), skis(0.67)"
+08_coco_000000000785,fine_grained,2,1.207,"glasses(0.68), hand(0.23)"
+08_coco_000000000785,referring,4,1.177,"person on skis(0.59), person on skis(0.40), person wearing a tie(0.38), person on skis(0.26)"
+09_coco_000000000802,standard,1,1.175,refrigerator(0.97)
+09_coco_000000000802,fine_grained,0,1.194,
+09_coco_000000000802,referring,0,1.169,
+10_coco_000000000872,standard,2,1.728,"person(0.93), person(0.47)"
+10_coco_000000000872,fine_grained,1,1.499,hand(0.27)
+10_coco_000000000872,referring,1,1.578,person wearing a tie(0.21)
+11_coco_000000000885,standard,13,1.142,"person(0.95), person(0.92), person(0.91), tennis racket(0.87), person(0.70)"
+11_coco_000000000885,fine_grained,0,1.197,
+11_coco_000000000885,referring,5,1.284,"person playing tennis(0.41), person playing tennis(0.37), person wearing a tie(0.24), person wearing a tie(0.23), person wearing a tie(0.21)"
+12_coco_000000001000,standard,15,1.274,"person(0.94), person(0.93), person(0.92), person(0.91), person(0.91)"
+12_coco_000000001000,fine_grained,1,1.273,glasses(0.69)
+12_coco_000000001000,referring,3,1.261,"person wearing a tie(0.49), person playing tennis(0.30), person on skis(0.27)"

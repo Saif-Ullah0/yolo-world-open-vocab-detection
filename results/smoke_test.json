@@ -1,0 +1,169 @@
+{
+  "backend": "ultralytics==8.4.230 (YOLOWorld)",
+  "official_repo_note": "Official AILab-CVC/YOLO-World requires mmcv/mmdet/mmyolo (Python <=3.11); using Ultralytics YOLOWorld v2 checkpoints on Windows Python 3.13 CPU.",
+  "device_info": {
+    "os": "Windows 10",
+    "python_version": "3.13.3",
+    "processor": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "device": "cpu",
+    "device_name": "CPU (Intel64 Family 6 Model 94 Stepping 3, GenuineIntel)",
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null
+  },
+  "vocabulary": [
+    "person",
+    "dog",
+    "bicycle"
+  ],
+  "sample_image": "external\\YOLO-World\\demo\\sample_images\\bus.jpg",
+  "models": [
+    {
+      "name": "YOLO-Worldv2-S",
+      "checkpoint": "weights\\yolov8s-worldv2.pt",
+      "load_time_s": 29.265,
+      "inference_time_s": 4.613,
+      "num_detections": 4,
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.9207,
+          "bbox_xyxy": [
+            50.84,
+            398.42,
+            247.4,
+            903.53
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9118,
+          "bbox_xyxy": [
+            667.65,
+            389.23,
+            810.0,
+            880.24
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9098,
+          "bbox_xyxy": [
+            223.97,
+            406.72,
+            345.14,
+            860.28
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6349,
+          "bbox_xyxy": [
+            0.0,
+            470.88,
+            78.61,
+            886.26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "YOLO-Worldv2-M",
+      "checkpoint": "weights\\yolov8m-worldv2.pt",
+      "load_time_s": 12.562,
+      "inference_time_s": 1.118,
+      "num_detections": 4,
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.9252,
+          "bbox_xyxy": [
+            50.91,
+            396.71,
+            246.12,
+            902.23
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9219,
+          "bbox_xyxy": [
+            669.34,
+            392.0,
+            809.99,
+            881.42
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9141,
+          "bbox_xyxy": [
+            222.34,
+            405.98,
+            344.95,
+            860.42
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7307,
+          "bbox_xyxy": [
+            0.0,
+            418.99,
+            77.83,
+            1075.44
+          ]
+        }
+      ]
+    },
+    {
+      "name": "YOLO-Worldv2-L",
+      "checkpoint": "weights\\yolov8l-worldv2.pt",
+      "load_time_s": 9.47,
+      "inference_time_s": 1.628,
+      "num_detections": 4,
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.9333,
+          "bbox_xyxy": [
+            221.63,
+            406.34,
+            344.95,
+            859.82
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.926,
+          "bbox_xyxy": [
+            667.79,
+            392.26,
+            810.0,
+            882.47
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9251,
+          "bbox_xyxy": [
+            51.12,
+            398.8,
+            246.85,
+            902.33
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7961,
+          "bbox_xyxy": [
+            0.0,
+            425.64,
+            79.53,
+            1080.0
+          ]
+        }
+      ]
+    }
+  ]
+}

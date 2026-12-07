@@ -1,0 +1,1450 @@
+{
+  "model": "yolov8l-worldv2.pt",
+  "conf": 0.2,
+  "imgsz": 640,
+  "device_info": {
+    "os": "Windows 10",
+    "python_version": "3.13.3",
+    "processor": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "device": "cpu",
+    "device_name": "CPU (Intel64 Family 6 Model 94 Stepping 3, GenuineIntel)",
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null
+  },
+  "prompt_settings": {
+    "standard": [
+      "person",
+      "bicycle",
+      "car",
+      "motorcycle",
+      "bus",
+      "traffic light",
+      "stop sign",
+      "dog",
+      "bear",
+      "chair",
+      "couch",
+      "potted plant",
+      "bed",
+      "dining table",
+      "tv",
+      "laptop",
+      "tie",
+      "tennis racket",
+      "skis",
+      "refrigerator",
+      "book",
+      "vase"
+    ],
+    "fine_grained": [
+      "head",
+      "face",
+      "arm",
+      "hand",
+      "leg",
+      "wheel",
+      "windshield",
+      "headlight",
+      "license plate",
+      "shoe",
+      "collar",
+      "pillow",
+      "lamp",
+      "keyboard",
+      "glasses",
+      "handle"
+    ],
+    "referring": [
+      "the person in red",
+      "person wearing a tie",
+      "person playing tennis",
+      "person on skis",
+      "white bus on street",
+      "brown bear",
+      "wooden dining table",
+      "parked car"
+    ]
+  },
+  "images": [
+    {
+      "image": "01_bus",
+      "path": "data\\qualitative\\01_bus.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 8,
+          "infer_time_s": 1.365,
+          "detections": [
+            {
+              "class": "bus",
+              "confidence": 0.9479,
+              "bbox_xyxy": [
+                0.0,
+                231.0,
+                806.3,
+                751.1
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9358,
+              "bbox_xyxy": [
+                223.0,
+                407.7,
+                345.0,
+                859.8
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9241,
+              "bbox_xyxy": [
+                668.1,
+                391.9,
+                810.0,
+                882.5
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9221,
+              "bbox_xyxy": [
+                50.4,
+                398.1,
+                247.3,
+                902.0
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.789,
+              "bbox_xyxy": [
+                0.0,
+                419.8,
+                79.6,
+                1080.0
+              ]
+            },
+            {
+              "class": "tie",
+              "confidence": 0.4144,
+              "bbox_xyxy": [
+                136.6,
+                475.1,
+                148.1,
+                507.4
+              ]
+            },
+            {
+              "class": "stop sign",
+              "confidence": 0.4095,
+              "bbox_xyxy": [
+                0.0,
+                253.1,
+                33.1,
+                325.6
+              ]
+            },
+            {
+              "class": "tie",
+              "confidence": 0.3108,
+              "bbox_xyxy": [
+                285.0,
+                482.4,
+                301.4,
+                522.3
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 3,
+          "infer_time_s": 1.302,
+          "detections": [
+            {
+              "class": "glasses",
+              "confidence": 0.645,
+              "bbox_xyxy": [
+                268.8,
+                436.4,
+                308.9,
+                450.4
+              ]
+            },
+            {
+              "class": "glasses",
+              "confidence": 0.2472,
+              "bbox_xyxy": [
+                112.7,
+                429.8,
+                157.6,
+                443.5
+              ]
+            },
+            {
+              "class": "hand",
+              "confidence": 0.211,
+              "bbox_xyxy": [
+                45.4,
+                733.4,
+                79.0,
+                814.7
+              ]
+            }
+          ]
+        },
+        "referring": {
+          "num_detections": 5,
+          "infer_time_s": 1.254,
+          "detections": [
+            {
+              "class": "white bus on street",
+              "confidence": 0.9988,
+              "bbox_xyxy": [
+                0.0,
+                231.1,
+                806.4,
+                748.9
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.5196,
+              "bbox_xyxy": [
+                279.3,
+                483.2,
+                310.0,
+                658.3
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.4958,
+              "bbox_xyxy": [
+                136.5,
+                475.0,
+                148.3,
+                508.0
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.3042,
+              "bbox_xyxy": [
+                222.8,
+                406.9,
+                344.8,
+                859.8
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.2522,
+              "bbox_xyxy": [
+                285.3,
+                481.7,
+                301.4,
+                521.9
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "02_zidane",
+      "path": "data\\qualitative\\02_zidane.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 4,
+          "infer_time_s": 1.33,
+          "detections": [
+            {
+              "class": "person",
+              "confidence": 0.9525,
+              "bbox_xyxy": [
+                117.8,
+                200.5,
+                1110.8,
+                720.0
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9185,
+              "bbox_xyxy": [
+                746.9,
+                39.5,
+                1141.3,
+                719.7
+              ]
+            },
+            {
+              "class": "tie",
+              "confidence": 0.8516,
+              "bbox_xyxy": [
+                434.3,
+                435.8,
+                528.4,
+                719.6
+              ]
+            },
+            {
+              "class": "tie",
+              "confidence": 0.6701,
+              "bbox_xyxy": [
+                991.9,
+                305.1,
+                1139.2,
+                707.5
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 0,
+          "infer_time_s": 1.125,
+          "detections": []
+        },
+        "referring": {
+          "num_detections": 6,
+          "infer_time_s": 1.08,
+          "detections": [
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.8957,
+              "bbox_xyxy": [
+                435.3,
+                436.1,
+                526.4,
+                719.5
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.7322,
+              "bbox_xyxy": [
+                990.1,
+                306.1,
+                1137.3,
+                710.7
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.5447,
+              "bbox_xyxy": [
+                117.8,
+                200.6,
+                1118.0,
+                720.0
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.5158,
+              "bbox_xyxy": [
+                746.1,
+                39.5,
+                1141.5,
+                719.2
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.4536,
+              "bbox_xyxy": [
+                991.5,
+                309.6,
+                1088.6,
+                500.0
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.4336,
+              "bbox_xyxy": [
+                991.8,
+                310.9,
+                1049.5,
+                415.7
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "03_coco_000000000139",
+      "path": "data\\qualitative\\03_coco_000000000139.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 17,
+          "infer_time_s": 1.447,
+          "detections": [
+            {
+              "class": "tv",
+              "confidence": 0.9404,
+              "bbox_xyxy": [
+                5.3,
+                166.0,
+                154.5,
+                273.2
+              ]
+            },
+            {
+              "class": "chair",
+              "confidence": 0.8436,
+              "bbox_xyxy": [
+                290.3,
+                217.0,
+                351.3,
+                318.8
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.8151,
+              "bbox_xyxy": [
+                408.7,
+                157.4,
+                464.7,
+                296.9
+              ]
+            },
+            {
+              "class": "dining table",
+              "confidence": 0.783,
+              "bbox_xyxy": [
+                317.0,
+                229.1,
+                448.5,
+                319.1
+              ]
+            },
+            {
+              "class": "potted plant",
+              "confidence": 0.7456,
+              "bbox_xyxy": [
+                232.3,
+                172.2,
+                266.6,
+                213.0
+              ]
+            },
+            {
+              "class": "chair",
+              "confidence": 0.7217,
+              "bbox_xyxy": [
+                361.1,
+                218.6,
+                415.2,
+                318.6
+              ]
+            },
+            {
+              "class": "vase",
+              "confidence": 0.6826,
+              "bbox_xyxy": [
+                549.8,
+                308.9,
+                585.5,
+                400.9
+              ]
+            },
+            {
+              "class": "dining table",
+              "confidence": 0.6671,
+              "bbox_xyxy": [
+                460.8,
+                353.7,
+                640.0,
+                425.8
+              ]
+            },
+            {
+              "class": "refrigerator",
+              "confidence": 0.6025,
+              "bbox_xyxy": [
+                445.8,
+                167.2,
+                513.0,
+                290.8
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.5193,
+              "bbox_xyxy": [
+                384.6,
+                172.1,
+                401.6,
+                207.4
+              ]
+            },
+            {
+              "class": "chair",
+              "confidence": 0.505,
+              "bbox_xyxy": [
+                384.1,
+                219.7,
+                442.1,
+                309.3
+              ]
+            },
+            {
+              "class": "potted plant",
+              "confidence": 0.4978,
+              "bbox_xyxy": [
+                333.5,
+                175.3,
+                381.2,
+                230.3
+              ]
+            },
+            {
+              "class": "tv",
+              "confidence": 0.3238,
+              "bbox_xyxy": [
+                558.3,
+                207.7,
+                639.9,
+                289.5
+              ]
+            },
+            {
+              "class": "potted plant",
+              "confidence": 0.2747,
+              "bbox_xyxy": [
+                549.7,
+                250.0,
+                603.9,
+                400.7
+              ]
+            },
+            {
+              "class": "vase",
+              "confidence": 0.2709,
+              "bbox_xyxy": [
+                167.0,
+                233.2,
+                186.3,
+                268.2
+              ]
+            },
+            {
+              "class": "refrigerator",
+              "confidence": 0.2614,
+              "bbox_xyxy": [
+                491.1,
+                172.6,
+                512.8,
+                284.9
+              ]
+            },
+            {
+              "class": "vase",
+              "confidence": 0.2486,
+              "bbox_xyxy": [
+                351.0,
+                206.4,
+                361.7,
+                230.9
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 4,
+          "infer_time_s": 1.155,
+          "detections": [
+            {
+              "class": "lamp",
+              "confidence": 0.8769,
+              "bbox_xyxy": [
+                505.1,
+                84.0,
+                534.7,
+                135.6
+              ]
+            },
+            {
+              "class": "lamp",
+              "confidence": 0.8241,
+              "bbox_xyxy": [
+                218.0,
+                0.6,
+                327.4,
+                63.3
+              ]
+            },
+            {
+              "class": "lamp",
+              "confidence": 0.2204,
+              "bbox_xyxy": [
+                256.1,
+                0.1,
+                296.4,
+                51.9
+              ]
+            },
+            {
+              "class": "lamp",
+              "confidence": 0.2145,
+              "bbox_xyxy": [
+                289.2,
+                33.2,
+                327.5,
+                62.6
+              ]
+            }
+          ]
+        },
+        "referring": {
+          "num_detections": 2,
+          "infer_time_s": 1.193,
+          "detections": [
+            {
+              "class": "wooden dining table",
+              "confidence": 0.9696,
+              "bbox_xyxy": [
+                461.4,
+                354.1,
+                640.0,
+                425.9
+              ]
+            },
+            {
+              "class": "wooden dining table",
+              "confidence": 0.8691,
+              "bbox_xyxy": [
+                316.6,
+                229.3,
+                445.0,
+                319.2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "04_coco_000000000285",
+      "path": "data\\qualitative\\04_coco_000000000285.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 1,
+          "infer_time_s": 1.644,
+          "detections": [
+            {
+              "class": "bear",
+              "confidence": 0.9371,
+              "bbox_xyxy": [
+                0.0,
+                70.3,
+                584.7,
+                640.0
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 1,
+          "infer_time_s": 1.539,
+          "detections": [
+            {
+              "class": "head",
+              "confidence": 0.323,
+              "bbox_xyxy": [
+                0.0,
+                69.8,
+                583.7,
+                640.0
+              ]
+            }
+          ]
+        },
+        "referring": {
+          "num_detections": 1,
+          "infer_time_s": 1.891,
+          "detections": [
+            {
+              "class": "brown bear",
+              "confidence": 0.6558,
+              "bbox_xyxy": [
+                0.0,
+                70.4,
+                585.2,
+                640.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "05_coco_000000000632",
+      "path": "data\\qualitative\\05_coco_000000000632.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 4,
+          "infer_time_s": 1.384,
+          "detections": [
+            {
+              "class": "potted plant",
+              "confidence": 0.889,
+              "bbox_xyxy": [
+                341.9,
+                212.8,
+                430.0,
+                351.5
+              ]
+            },
+            {
+              "class": "potted plant",
+              "confidence": 0.847,
+              "bbox_xyxy": [
+                184.0,
+                133.0,
+                241.5,
+                228.6
+              ]
+            },
+            {
+              "class": "bed",
+              "confidence": 0.84,
+              "bbox_xyxy": [
+                0.0,
+                262.2,
+                400.1,
+                482.8
+              ]
+            },
+            {
+              "class": "chair",
+              "confidence": 0.8005,
+              "bbox_xyxy": [
+                246.3,
+                230.8,
+                349.0,
+                317.7
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 2,
+          "infer_time_s": 1.598,
+          "detections": [
+            {
+              "class": "lamp",
+              "confidence": 0.9094,
+              "bbox_xyxy": [
+                0.1,
+                135.4,
+                40.8,
+                223.9
+              ]
+            },
+            {
+              "class": "pillow",
+              "confidence": 0.6859,
+              "bbox_xyxy": [
+                272.6,
+                231.3,
+                329.3,
+                286.7
+              ]
+            }
+          ]
+        },
+        "referring": {
+          "num_detections": 0,
+          "infer_time_s": 1.245,
+          "detections": []
+        }
+      }
+    },
+    {
+      "image": "06_coco_000000000724",
+      "path": "data\\qualitative\\06_coco_000000000724.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 1,
+          "infer_time_s": 1.228,
+          "detections": [
+            {
+              "class": "stop sign",
+              "confidence": 0.9705,
+              "bbox_xyxy": [
+                119.5,
+                70.1,
+                255.0,
+                225.8
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 0,
+          "infer_time_s": 1.301,
+          "detections": []
+        },
+        "referring": {
+          "num_detections": 1,
+          "infer_time_s": 1.245,
+          "detections": [
+            {
+              "class": "white bus on street",
+              "confidence": 0.2755,
+              "bbox_xyxy": [
+                102.7,
+                275.3,
+                145.2,
+                310.3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "07_coco_000000000776",
+      "path": "data\\qualitative\\07_coco_000000000776.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 0,
+          "infer_time_s": 1.264,
+          "detections": []
+        },
+        "fine_grained": {
+          "num_detections": 0,
+          "infer_time_s": 1.179,
+          "detections": []
+        },
+        "referring": {
+          "num_detections": 0,
+          "infer_time_s": 1.685,
+          "detections": []
+        }
+      }
+    },
+    {
+      "image": "08_coco_000000000785",
+      "path": "data\\qualitative\\08_coco_000000000785.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 2,
+          "infer_time_s": 1.23,
+          "detections": [
+            {
+              "class": "person",
+              "confidence": 0.9565,
+              "bbox_xyxy": [
+                280.2,
+                43.4,
+                494.3,
+                389.4
+              ]
+            },
+            {
+              "class": "skis",
+              "confidence": 0.6679,
+              "bbox_xyxy": [
+                209.6,
+                362.3,
+                615.6,
+                398.6
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 2,
+          "infer_time_s": 1.207,
+          "detections": [
+            {
+              "class": "glasses",
+              "confidence": 0.6792,
+              "bbox_xyxy": [
+                354.8,
+                69.4,
+                384.4,
+                80.6
+              ]
+            },
+            {
+              "class": "hand",
+              "confidence": 0.2272,
+              "bbox_xyxy": [
+                280.1,
+                170.9,
+                311.5,
+                196.5
+              ]
+            }
+          ]
+        },
+        "referring": {
+          "num_detections": 4,
+          "infer_time_s": 1.177,
+          "detections": [
+            {
+              "class": "person on skis",
+              "confidence": 0.5877,
+              "bbox_xyxy": [
+                280.0,
+                43.5,
+                494.3,
+                389.6
+              ]
+            },
+            {
+              "class": "person on skis",
+              "confidence": 0.3954,
+              "bbox_xyxy": [
+                206.3,
+                362.7,
+                623.5,
+                399.7
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.3811,
+              "bbox_xyxy": [
+                280.0,
+                42.9,
+                494.9,
+                389.7
+              ]
+            },
+            {
+              "class": "person on skis",
+              "confidence": 0.261,
+              "bbox_xyxy": [
+                231.6,
+                379.9,
+                621.0,
+                399.7
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "09_coco_000000000802",
+      "path": "data\\qualitative\\09_coco_000000000802.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 1,
+          "infer_time_s": 1.175,
+          "detections": [
+            {
+              "class": "refrigerator",
+              "confidence": 0.9689,
+              "bbox_xyxy": [
+                240.1,
+                186.7,
+                412.6,
+                533.9
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 0,
+          "infer_time_s": 1.194,
+          "detections": []
+        },
+        "referring": {
+          "num_detections": 0,
+          "infer_time_s": 1.169,
+          "detections": []
+        }
+      }
+    },
+    {
+      "image": "10_coco_000000000872",
+      "path": "data\\qualitative\\10_coco_000000000872.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 2,
+          "infer_time_s": 1.728,
+          "detections": [
+            {
+              "class": "person",
+              "confidence": 0.929,
+              "bbox_xyxy": [
+                156.4,
+                131.2,
+                423.7,
+                609.3
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.465,
+              "bbox_xyxy": [
+                289.5,
+                101.8,
+                433.3,
+                557.4
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 1,
+          "infer_time_s": 1.499,
+          "detections": [
+            {
+              "class": "hand",
+              "confidence": 0.2712,
+              "bbox_xyxy": [
+                166.1,
+                322.3,
+                204.9,
+                373.6
+              ]
+            }
+          ]
+        },
+        "referring": {
+          "num_detections": 1,
+          "infer_time_s": 1.578,
+          "detections": [
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.213,
+              "bbox_xyxy": [
+                152.8,
+                131.5,
+                423.9,
+                609.2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "11_coco_000000000885",
+      "path": "data\\qualitative\\11_coco_000000000885.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 13,
+          "infer_time_s": 1.142,
+          "detections": [
+            {
+              "class": "person",
+              "confidence": 0.9473,
+              "bbox_xyxy": [
+                278.1,
+                187.4,
+                416.0,
+                396.5
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.919,
+              "bbox_xyxy": [
+                594.9,
+                26.2,
+                640.0,
+                250.1
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9078,
+              "bbox_xyxy": [
+                286.1,
+                88.0,
+                405.9,
+                252.2
+              ]
+            },
+            {
+              "class": "tennis racket",
+              "confidence": 0.8743,
+              "bbox_xyxy": [
+                390.3,
+                268.2,
+                480.0,
+                309.6
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.7048,
+              "bbox_xyxy": [
+                419.3,
+                0.0,
+                469.4,
+                13.3
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.6118,
+              "bbox_xyxy": [
+                261.7,
+                0.0,
+                331.9,
+                11.7
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.6047,
+              "bbox_xyxy": [
+                347.7,
+                0.0,
+                396.8,
+                11.5
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.5738,
+              "bbox_xyxy": [
+                498.6,
+                0.0,
+                575.0,
+                14.7
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.4167,
+              "bbox_xyxy": [
+                183.0,
+                0.0,
+                255.3,
+                11.1
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.3021,
+              "bbox_xyxy": [
+                543.0,
+                0.0,
+                610.0,
+                15.1
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.2741,
+              "bbox_xyxy": [
+                1.4,
+                0.0,
+                55.8,
+                7.2
+              ]
+            },
+            {
+              "class": "chair",
+              "confidence": 0.2699,
+              "bbox_xyxy": [
+                54.7,
+                0.8,
+                109.5,
+                9.4
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.266,
+              "bbox_xyxy": [
+                607.9,
+                0.0,
+                639.7,
+                15.0
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 0,
+          "infer_time_s": 1.197,
+          "detections": []
+        },
+        "referring": {
+          "num_detections": 5,
+          "infer_time_s": 1.284,
+          "detections": [
+            {
+              "class": "person playing tennis",
+              "confidence": 0.4114,
+              "bbox_xyxy": [
+                243.3,
+                202.6,
+                285.6,
+                247.7
+              ]
+            },
+            {
+              "class": "person playing tennis",
+              "confidence": 0.3662,
+              "bbox_xyxy": [
+                390.7,
+                268.2,
+                479.8,
+                309.7
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.2371,
+              "bbox_xyxy": [
+                261.6,
+                0.0,
+                332.1,
+                11.6
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.2267,
+              "bbox_xyxy": [
+                607.6,
+                0.0,
+                639.2,
+                15.1
+              ]
+            },
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.2091,
+              "bbox_xyxy": [
+                277.9,
+                187.5,
+                415.6,
+                396.8
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "image": "12_coco_000000001000",
+      "path": "data\\qualitative\\12_coco_000000001000.jpg",
+      "settings": {
+        "standard": {
+          "num_detections": 15,
+          "infer_time_s": 1.274,
+          "detections": [
+            {
+              "class": "person",
+              "confidence": 0.9444,
+              "bbox_xyxy": [
+                116.0,
+                151.1,
+                196.9,
+                380.2
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9282,
+              "bbox_xyxy": [
+                502.3,
+                191.3,
+                640.0,
+                480.0
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9199,
+              "bbox_xyxy": [
+                408.2,
+                209.0,
+                526.3,
+                479.8
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.911,
+              "bbox_xyxy": [
+                265.7,
+                97.3,
+                357.0,
+                409.6
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.9051,
+              "bbox_xyxy": [
+                208.6,
+                174.5,
+                305.7,
+                419.9
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.8884,
+              "bbox_xyxy": [
+                327.6,
+                153.8,
+                417.1,
+                468.8
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.8831,
+              "bbox_xyxy": [
+                182.6,
+                120.8,
+                274.0,
+                393.2
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.8596,
+              "bbox_xyxy": [
+                46.2,
+                185.7,
+                111.5,
+                395.8
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.8414,
+              "bbox_xyxy": [
+                389.3,
+                157.1,
+                464.3,
+                478.8
+              ]
+            },
+            {
+              "class": "tennis racket",
+              "confidence": 0.6366,
+              "bbox_xyxy": [
+                47.8,
+                293.7,
+                95.1,
+                393.4
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.5261,
+              "bbox_xyxy": [
+                404.5,
+                119.2,
+                443.7,
+                226.3
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.5117,
+              "bbox_xyxy": [
+                436.5,
+                107.4,
+                498.3,
+                224.9
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.419,
+              "bbox_xyxy": [
+                352.4,
+                122.4,
+                404.5,
+                209.3
+              ]
+            },
+            {
+              "class": "tennis racket",
+              "confidence": 0.2688,
+              "bbox_xyxy": [
+                216.2,
+                218.5,
+                271.2,
+                332.3
+              ]
+            },
+            {
+              "class": "person",
+              "confidence": 0.2522,
+              "bbox_xyxy": [
+                406.7,
+                119.7,
+                442.8,
+                166.4
+              ]
+            }
+          ]
+        },
+        "fine_grained": {
+          "num_detections": 1,
+          "infer_time_s": 1.273,
+          "detections": [
+            {
+              "class": "glasses",
+              "confidence": 0.6929,
+              "bbox_xyxy": [
+                364.6,
+                175.1,
+                397.2,
+                184.2
+              ]
+            }
+          ]
+        },
+        "referring": {
+          "num_detections": 3,
+          "infer_time_s": 1.261,
+          "detections": [
+            {
+              "class": "person wearing a tie",
+              "confidence": 0.4946,
+              "bbox_xyxy": [
+                182.5,
+                120.8,
+                274.6,
+                393.6
+              ]
+            },
+            {
+              "class": "person playing tennis",
+              "confidence": 0.296,
+              "bbox_xyxy": [
+                208.3,
+                174.5,
+                305.7,
+                420.1
+              ]
+            },
+            {
+              "class": "person on skis",
+              "confidence": 0.2657,
+              "bbox_xyxy": [
+                265.6,
+                97.5,
+                357.3,
+                408.3
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
