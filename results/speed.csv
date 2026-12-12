@@ -1,0 +1,4 @@
+model,checkpoint,forward_mean_ms,forward_std_ms,forward_fps,e2e_mean_ms,e2e_std_ms,e2e_fps,device,pytorch,cuda
+YOLO-Worldv2-S,yolov8s-worldv2.pt,10.65,2.72,93.86,12.97,2.83,77.08,Tesla T4,2.14.1+cu130,13.0
+YOLO-Worldv2-M,yolov8m-worldv2.pt,17.70,1.68,56.50,20.00,1.82,50.00,Tesla T4,2.14.1+cu130,13.0
+YOLO-Worldv2-L,yolov8l-worldv2.pt,32.65,3.00,30.63,35.30,3.17,28.33,Tesla T4,2.14.1+cu130,13.0
