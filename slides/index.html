@@ -202,21 +202,26 @@
       <span class="tag">Slide 2 / 14 &bull; Project Idea &amp; Problem Statement</span>
       <h2>Project Idea &amp; Problem Statement</h2>
       <div class="grid-2">
-        <div class="box">
-          <h3>Project Idea: Zero-Shot Prompt Detection</h3>
-          <ul>
-            <li>Reproduce YOLO-World to detect arbitrary prompt-specified objects at inference time without retraining.</li>
-            <li>Benchmark zero-shot COCO accuracy, NVIDIA Tesla T4 latency, and head-to-head throughput against Grounding DINO-T.</li>
-            <li>Study prompt template sensitivity, 20 &rarr; 1,203 LVIS class scaling, and deploy an interactive Gradio web demo.</li>
-          </ul>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="box">
+            <h3>Project Idea: Zero-Shot Prompt Detection</h3>
+            <ul>
+              <li>Reproduce YOLO-World to detect arbitrary prompt-specified objects at inference time without retraining.</li>
+              <li>Benchmark zero-shot COCO accuracy, NVIDIA Tesla T4 latency, and throughput against Grounding DINO-T.</li>
+              <li>Study prompt sensitivity and 20 &rarr; 1,203 LVIS class scaling.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Problem Statement: Speed vs. Openness</h3>
+            <ul>
+              <li><strong>Closed-Set Detectors:</strong> Standard YOLOv8 is locked to 80 COCO classes.</li>
+              <li><strong>Heavy Transformers:</strong> GLIP and Grounding DINO run below 2 FPS due to per-image cross-attention.</li>
+            </ul>
+          </div>
         </div>
-        <div class="box">
-          <h3>Problem Statement: Speed vs. Openness</h3>
-          <ul>
-            <li><strong>Closed-Set Detectors:</strong> Standard YOLOv8 models are locked to 80 predefined COCO classes and require full retraining for new objects.</li>
-            <li><strong>Heavy Transformers:</strong> GLIP and Grounding DINO run below 2 FPS due to per-image text-image cross-attention.</li>
-            <li><strong>Core Goal:</strong> Achieve open-vocabulary generalization at real-time YOLO throughput.</li>
-          </ul>
+        <div>
+          <img class="fig" style="max-height: 340px;" src="../figures/hq_diagrams/images_3.png" alt="Open-Vocabulary Fine-Grained Detection" />
+          <p class="note">Zero-shot fine-grained detection: <code>elephant</code>, <code>trunk</code>, <code>tail</code>, and <code>eyes</code> detected directly from text prompts.</p>
         </div>
       </div>
     </section>
@@ -250,21 +255,26 @@
     <section class="slide">
       <span class="tag">Slide 4 / 14 &bull; Literature Context</span>
       <h2>Literature Benchmark: Prompt-then-Detect vs. Transformer OVD (LVIS)</h2>
-      <table>
-        <thead>
-          <tr><th>Model</th><th>Backbone</th><th>Params</th><th>FPS (V100)</th><th>LVIS Fixed AP</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Grounding DINO-T</td><td>Swin-T</td><td>172M</td><td>1.5</td><td>25.6</td></tr>
-          <tr><td>DetCLIP-T</td><td>Swin-T</td><td>155M</td><td>2.3</td><td>34.4</td></tr>
-          <tr><td>YOLO-World-S</td><td>YOLOv8-S</td><td>13M</td><td class="highlight">74.1</td><td>26.2</td></tr>
-          <tr><td>YOLO-World-M</td><td>YOLOv8-M</td><td>29M</td><td class="highlight">58.1</td><td>31.0</td></tr>
-          <tr><td>YOLO-World-L</td><td>YOLOv8-L</td><td>48M</td><td class="highlight">52.0</td><td class="highlight">35.0 (35.4 w/ CC3M)</td></tr>
-        </tbody>
-      </table>
-      <p class="note"><strong>Key Literature Insight:</strong> Earlier open-vocabulary detectors encode text online for every image. YOLO-World folds offline text embeddings into convolutional weights, reaching <strong>52.0 FPS</strong> on V100 without TensorRT—over <strong>20&times; faster</strong> than DetCLIP-T and Grounding DINO-T.</p>
-      <div style="margin-top: 12px;">
-        <img class="fig-light" style="max-height: 155px;" src="../figures/okasha_media/image2.png" alt="Prompt-then-Detect Paradigm" />
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead>
+              <tr><th>Model</th><th>Backbone</th><th>Params</th><th>FPS (V100)</th><th>LVIS AP</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Grounding DINO-T</td><td>Swin-T</td><td>172M</td><td>1.5</td><td>25.6</td></tr>
+              <tr><td>DetCLIP-T</td><td>Swin-T</td><td>155M</td><td>2.3</td><td>34.4</td></tr>
+              <tr><td>YOLO-World-S</td><td>YOLOv8-S</td><td>13M</td><td class="highlight">74.1</td><td>26.2</td></tr>
+              <tr><td>YOLO-World-M</td><td>YOLOv8-M</td><td>29M</td><td class="highlight">58.1</td><td>31.0</td></tr>
+              <tr><td>YOLO-World-L</td><td>YOLOv8-L</td><td>48M</td><td class="highlight">52.0</td><td class="highlight">35.4</td></tr>
+            </tbody>
+          </table>
+          <img class="fig-light" style="max-height: 115px; margin-top: 10px;" src="../figures/hq_diagrams/images.png" alt="Prompt-then-Detect Paradigm" />
+        </div>
+        <div>
+          <img class="fig-light" style="max-height: 310px;" src="../figures/hq_diagrams/images_1.png" alt="LVIS mAP vs V100 FPS 20x Speedup" />
+          <p class="note"><strong>20&times; Speedup:</strong> Folding offline text embeddings into conv weights reaches 52.0 FPS on V100 without TensorRT.</p>
+        </div>
       </div>
     </section>
 
@@ -274,7 +284,7 @@
       <h2>Proposed Methodology: RepVL-PAN &amp; Offline Reparameterization</h2>
       <div class="grid-2">
         <div>
-          <img class="fig-light" style="max-height: 330px;" src="../figures/okasha_media/image4.png" alt="YOLO-World Architecture Diagram" />
+          <img class="fig-light" style="max-height: 330px;" src="../figures/hq_diagrams/images_2.png" alt="YOLO-World Architecture Diagram" />
           <p class="note">Official architecture: YOLOv8 Darknet + Frozen CLIP &rarr; Vision-Language PAN &rarr; Box &amp; Text Contrastive Heads.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 14px;">
