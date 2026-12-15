@@ -1,4 +1,4 @@
 model,checkpoint,AP,AP50,AP75,paper_AP,paper_AP50,paper_AP75,num_images,eval_time_s,device
-YOLO-Worldv2-S,yolov8s-worldv2.pt,38.40,51.66,41.88,37.6,52.3,40.7,50,25.0,CPU-only
+YOLO-Worldv2-S,yolov8s-worldv2.pt,38.4,51.66,41.88,37.6,52.3,40.7,50,25.0,CPU-only
 YOLO-Worldv2-M,yolov8m-worldv2.pt,45.82,62.15,49.31,42.8,58.3,46.4,50,57.2,CPU-only
 YOLO-Worldv2-L,yolov8l-worldv2.pt,48.35,65.43,52.48,44.4,59.8,48.3,50,110.9,CPU-only
