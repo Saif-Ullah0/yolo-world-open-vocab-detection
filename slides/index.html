@@ -105,6 +105,15 @@
       border: 1px solid var(--border);
       background: #080c17;
     }
+    img.fig-light {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 8px;
+    }
     .arch-flow {
       display: flex;
       gap: 10px;
@@ -254,35 +263,35 @@
         </tbody>
       </table>
       <p class="note"><strong>Key Literature Insight:</strong> Earlier open-vocabulary detectors encode text online for every image. YOLO-World folds offline text embeddings into convolutional weights, reaching <strong>52.0 FPS</strong> on V100 without TensorRT—over <strong>20&times; faster</strong> than DetCLIP-T and Grounding DINO-T.</p>
+      <div style="margin-top: 12px;">
+        <img class="fig-light" style="max-height: 155px;" src="../figures/okasha_media/image2.png" alt="Prompt-then-Detect Paradigm" />
+      </div>
     </section>
 
     <!-- Slide 5 -->
     <section class="slide">
       <span class="tag">Slide 5 / 14 &bull; Architecture</span>
       <h2>Proposed Methodology: RepVL-PAN &amp; Offline Reparameterization</h2>
-      <div class="arch-flow">
-        <div class="node">Input Image<br><small>640 &times; 640 RGB</small></div>
-        <span class="arrow">&rarr;</span>
-        <div class="node">CSPDarknet Backbone<br><small>Multi-Scale Visual Features</small></div>
-        <span class="arrow">&rarr;</span>
-        <div class="node purple">RepVL-PAN Neck<br><small>T-CSPLayer + I-Pooling Attn</small></div>
-        <span class="arrow">&rarr;</span>
-        <div class="node green">Decoupled Head<br><small>Boxes + Contrastive Matching</small></div>
-      </div>
       <div class="grid-2">
-        <div class="box">
-          <h3>Vision-Language Fusion (RepVL-PAN)</h3>
-          <ul>
-            <li><strong>Text-guided CSPLayer (T-CSPLayer):</strong> Injects frozen CLIP text embeddings into multi-scale image feature maps.</li>
-            <li><strong>Image-Pooling Attention (I-Pooling):</strong> Aggregates image region context back into text embeddings during training.</li>
-          </ul>
+        <div>
+          <img class="fig-light" style="max-height: 330px;" src="../figures/okasha_media/image4.png" alt="YOLO-World Architecture Diagram" />
+          <p class="note">Official architecture: YOLOv8 Darknet + Frozen CLIP &rarr; Vision-Language PAN &rarr; Box &amp; Text Contrastive Heads.</p>
         </div>
-        <div class="box">
-          <h3>Offline Reparameterization</h3>
-          <ul>
-            <li>User prompts are encoded <strong>once</strong> by CLIP and folded into <code>1&times;1</code> convolution weights before inference.</li>
-            <li>The CLIP text encoder is dropped at runtime, eliminating vocabulary-dependent compute overhead.</li>
-          </ul>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="box">
+            <h3>Vision-Language Fusion (RepVL-PAN)</h3>
+            <ul>
+              <li><strong>Text-guided CSPLayer (T-CSPLayer):</strong> Injects frozen CLIP text embeddings into multi-scale image feature maps.</li>
+              <li><strong>Image-Pooling Attention (I-Pooling):</strong> Aggregates image region context back into text embeddings during training.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Offline Reparameterization</h3>
+            <ul>
+              <li>User prompts are encoded <strong>once</strong> by CLIP and folded into <code>1&times;1</code> convolution weights before inference.</li>
+              <li>The CLIP text encoder is dropped at runtime, eliminating vocabulary-dependent compute overhead.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -338,15 +347,8 @@
       <h2>Object Scale Breakdown (AP_S / AP_M / AP_L) &amp; Qualitative Study</h2>
       <div class="grid-2">
         <div>
-          <table>
-            <thead><tr><th>Model</th><th>AP_S (Small)</th><th>AP_M (Medium)</th><th>AP_L (Large)</th></tr></thead>
-            <tbody>
-              <tr><td><strong>YOLO-Worldv2-S</strong></td><td>21.7</td><td>53.9</td><td>62.8</td></tr>
-              <tr><td><strong>YOLO-Worldv2-M</strong></td><td>31.1</td><td>66.6</td><td>65.6</td></tr>
-              <tr><td><strong>YOLO-Worldv2-L</strong></td><td>30.2</td><td>65.1</td><td>66.2</td></tr>
-            </tbody>
-          </table>
-          <div class="box" style="margin-top: 12px;">
+          <img class="fig-light" style="max-height: 195px; margin-bottom: 10px;" src="../figures/okasha_media/image9.png" alt="COCO Zero-Shot AP and Scale Breakdown" />
+          <div class="box">
             <h3>Qualitative Observations (12 Images)</h3>
             <ul>
               <li>Strong zero-shot recall on standard COCO nouns and fine-grained parts (<code>wheel</code>, <code>head</code>, <code>tie</code>).</li>
@@ -460,8 +462,8 @@
 
     <!-- Slide 13 -->
     <section class="slide">
-      <span class="tag">Slide 13 / 14 &bull; Individual Contributions &amp; Demo</span>
-      <h2>Individual Contributions &amp; Live Demo (Bonus 4)</h2>
+      <span class="tag">Slide 13 / 14 &bull; Individual Contributions</span>
+      <h2>Individual Contributions (Group 15)</h2>
       <div class="grid-2">
         <div class="box">
           <h3>Saif Ullah Arshad (BSCS23065)</h3>
@@ -469,7 +471,7 @@
             <li><strong>Zero-Shot &amp; Qualitative Benchmarking:</strong> Implemented <code>pycocotools</code> COCO <code>val2017</code> evaluation (S/M/L) with category mapping and ran the 12-image multi-prompt study.</li>
             <li><strong>Tesla T4 GPU Profiling:</strong> Built CUDA-synchronized forward-pass and end-to-end latency benchmarks over 200 timed runs.</li>
             <li><strong>Ablation Studies:</strong> Executed chunked Grounding DINO-T comparison (~40&times; speedup), 4-template prompt sensitivity, and 20 &rarr; 1,203 LVIS scaling.</li>
-            <li><strong>Interactive Demo &amp; Repo:</strong> Built the live Gradio web app (<code>app.py</code>) and managed all logged artifacts on GitHub.</li>
+            <li><strong>Experiment Logging &amp; Reproducibility:</strong> Maintained Colab/local notebooks, verified CSV/JSON results, and GitHub repository documentation.</li>
           </ul>
           <h3>Muhammad Okasha Khan (BSCS23032)</h3>
           <ul>
@@ -479,8 +481,8 @@
           </ul>
         </div>
         <div>
-          <img class="fig" src="../figures/demo/demo_1_bus.png" alt="Gradio Demo Output" />
-          <p class="note">Bonus 4: Interactive Gradio app (<code>app.py</code>) running <code>yolov8s-worldv2.pt</code> for real-time custom prompt detection.</p>
+          <img class="fig" src="../figures/qualitative/02_zidane_comparison.png" alt="Qualitative Detection Output" />
+          <p class="note">Qualitative multi-prompt detection example (Standard, Fine-Grained, and Referring expressions).</p>
         </div>
       </div>
     </section>
