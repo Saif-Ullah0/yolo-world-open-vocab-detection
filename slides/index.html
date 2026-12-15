@@ -52,6 +52,8 @@
       border-radius: 18px;
       padding: 32px 42px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
       animation: fadeIn 0.2s ease;
     }
     .slide.active { display: block; }
@@ -357,18 +359,25 @@
       <h2>Object Scale Breakdown (AP_S / AP_M / AP_L) &amp; Qualitative Study</h2>
       <div class="grid-2">
         <div>
-          <img class="fig-light" style="max-height: 195px; margin-bottom: 10px;" src="../figures/okasha_media/image9.png" alt="COCO Zero-Shot AP and Scale Breakdown" />
-          <div class="box">
-            <h3>Qualitative Observations (12 Images)</h3>
+          <table>
+            <thead><tr><th>Model</th><th>AP_S (Small)</th><th>AP_M (Medium)</th><th>AP_L (Large)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>YOLO-Worldv2-S</strong></td><td>21.7</td><td>53.9</td><td>62.8</td></tr>
+              <tr><td><strong>YOLO-Worldv2-M</strong></td><td>31.1</td><td>66.6</td><td>65.6</td></tr>
+              <tr><td><strong>YOLO-Worldv2-L</strong></td><td>30.2</td><td>65.1</td><td>66.2</td></tr>
+            </tbody>
+          </table>
+          <div class="box" style="margin-top: 12px;">
+            <h3>Scale &amp; Qualitative Insights</h3>
             <ul>
-              <li>Strong zero-shot recall on standard COCO nouns and fine-grained parts (<code>wheel</code>, <code>head</code>, <code>tie</code>).</li>
-              <li>Compositional referring phrases (e.g., <em>"the person in red"</em>) remain prone to false positives.</li>
+              <li>Large &amp; medium objects reach <strong>65–66 AP</strong>; small objects (<code>AP_S</code> 21.7–31.1) remain hardest.</li>
+              <li>Strong recall on nouns &amp; parts (<code>wheel</code>, <code>head</code>); referring phrases (<em>"person in red"</em>) are error-prone.</li>
             </ul>
           </div>
         </div>
         <div>
           <img class="fig" src="../figures/qualitative/01_bus_comparison.png" alt="Qualitative comparison" />
-          <p class="note">Baseline C: Side-by-side comparison across Standard, Fine-Grained, and Referring prompt sets.</p>
+          <p class="note">Baseline C (12 images): Standard vs. Fine-Grained vs. Referring prompt settings.</p>
         </div>
       </div>
     </section>
@@ -478,22 +487,23 @@
         <div class="box">
           <h3>Saif Ullah Arshad (BSCS23065)</h3>
           <ul>
-            <li><strong>Zero-Shot &amp; Qualitative Benchmarking:</strong> Implemented <code>pycocotools</code> COCO <code>val2017</code> evaluation (S/M/L) with category mapping and ran the 12-image multi-prompt study.</li>
-            <li><strong>Tesla T4 GPU Profiling:</strong> Built CUDA-synchronized forward-pass and end-to-end latency benchmarks over 200 timed runs.</li>
-            <li><strong>Ablation Studies:</strong> Executed chunked Grounding DINO-T comparison (~40&times; speedup), 4-template prompt sensitivity, and 20 &rarr; 1,203 LVIS scaling.</li>
-            <li><strong>Experiment Logging &amp; Reproducibility:</strong> Maintained Colab/local notebooks, verified CSV/JSON results, and GitHub repository documentation.</li>
+            <li><strong>Zero-Shot &amp; Qualitative Evaluation:</strong> Built <code>pycocotools</code> COCO <code>val2017</code> evaluation (S/M/L) and the 12-image multi-prompt study.</li>
+            <li><strong>Tesla T4 Speed Profiling:</strong> Implemented CUDA-synchronized forward and end-to-end FPS benchmarks (200 runs).</li>
+            <li><strong>Bonus Ablations &amp; Repo:</strong> Executed Grounding DINO-T comparison, prompt study, 1,203-class LVIS scaling, and GitHub logging.</li>
           </ul>
+        </div>
+        <div class="box">
           <h3>Muhammad Okasha Khan (BSCS23032)</h3>
           <ul>
-            <li><strong>Literature Review &amp; Synthesis:</strong> Analyzed CVPR 2024 RepVL-PAN, T-CSPLayer, offline reparameterization, and LVIS baselines vs. GLIP/DetCLIP/Grounding DINO-T.</li>
-            <li><strong>Problem Framing &amp; Protocol:</strong> Structured project overview, problem statement, motivation, and evaluation methodology.</li>
-            <li><strong>Analysis &amp; Deck Design:</strong> Synthesized paper-vs-ours comparisons, scale-wise insights, and designed the presentation deck.</li>
+            <li><strong>Literature Review &amp; Synthesis:</strong> Analyzed CVPR 2024 RepVL-PAN, T-CSPLayer, offline fusion, and LVIS baselines.</li>
+            <li><strong>Problem &amp; Protocol Framing:</strong> Formulated project overview, problem statement, motivation, and evaluation protocol.</li>
+            <li><strong>Analysis &amp; Deck Design:</strong> Synthesized paper-vs-ours tables, scale insights, and designed the presentation deck.</li>
           </ul>
         </div>
-        <div>
-          <img class="fig" src="../figures/qualitative/02_zidane_comparison.png" alt="Qualitative Detection Output" />
-          <p class="note">Qualitative multi-prompt detection example (Standard, Fine-Grained, and Referring expressions).</p>
-        </div>
+      </div>
+      <div style="margin-top: 14px; text-align: center;">
+        <img class="fig" style="max-height: 170px;" src="../figures/smoke_test.png" alt="YOLO-World S/M/L Smoke Test Comparison" />
+        <p class="note">Side-by-side zero-shot detection across YOLO-Worldv2-S, M, and L.</p>
       </div>
     </section>
 
