@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOLO-World: Real-Time Open-Vocabulary Object Detection | Group 15</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b31;
+      --border: #243052;
+      --text: #e6ecf8;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --accent2: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .deck {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 48px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 48px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.22s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 16px; color: #fff; }
+    h2 { font-size: 1.75rem; margin-bottom: 18px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    h3 { font-size: 1.15rem; margin: 14px 0 8px; color: var(--accent2); }
+    p, li { font-size: 1.05rem; line-height: 1.6; color: var(--text); }
+    ul { padding-left: 22px; margin-top: 8px; }
+    li { margin-bottom: 8px; }
+    .subtitle { font-size: 1.2rem; color: var(--muted); margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: center; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    tr:hover td { background: rgba(255, 255, 255, 0.03); }
+    .highlight { color: var(--accent2); font-weight: 700; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    img.fig {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #090d18;
+    }
+    .arch-flow {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .node {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      font-weight: 600;
+    }
+    .arrow { color: var(--accent2); font-size: 1.4rem; font-weight: bold; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      border-top: 1px solid var(--border);
+    }
+    .controls button {
+      background: #1d2948;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-left: 8px;
+    }
+    .controls button:hover { border-color: var(--accent); }
+    .progress { height: 4px; background: var(--border); width: 100%; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.2s; }
+    .note { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span>ANN-DL Fall 2026 | Group 15</span>
+    <span>YOLO-World (CVPR 2024, arXiv:2401.17270)</span>
+  </header>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main class="deck">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <span class="tag">Slide 1 / 14 • Title</span>
+      <h1>YOLO-World: Real-Time Open-Vocabulary Object Detection</h1>
+      <p class="subtitle">Reproducing CVPR 2024 Benchmarks, Tesla T4 Latency, Grounding DINO-T Comparison &amp; Vocabulary Scaling</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Team Members (Group 15)</h3>
+          <ul>
+            <li><strong>Saif Ullah Arshad (BSCS23065)</strong> — Lead Implementation, Notebooks 01–03, T4 GPU Benchmarks, Ablations &amp; Repo</li>
+            <li><strong>Okasha</strong> — Literature Review, Baseline Comparison Tables, Charts &amp; Slide Deck Design</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Repository &amp; Paper</h3>
+          <ul>
+            <li><strong>Paper:</strong> Cheng et al., CVPR 2024 (arXiv:2401.17270)</li>
+            <li><strong>Backend:</strong> Ultralytics <code>YOLOWorld v2</code> (S, M, L)</li>
+            <li><strong>GitHub:</strong> <code>Saif-Ullah0/yolo-world-open-vocab-detection</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <span class="tag">Slide 2 / 14 • Project Idea</span>
+      <h2>Project Idea: Open-Vocabulary &amp; Prompt-then-Detect</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Zero-Shot Detection Without Retraining</h3>
+          <ul>
+            <li>Traditional detectors only recognize fixed training classes (e.g., 80 COCO labels).</li>
+            <li>YOLO-World detects <strong>arbitrary user-specified text prompts</strong> at test time with zero fine-tuning.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Prompt-then-Detect Paradigm</h3>
+          <ul>
+            <li>Encode class names once with a frozen <strong>CLIP text encoder</strong>.</li>
+            <li>Fold embeddings into <code>1x1</code> convolution weights (offline reparameterization).</li>
+            <li>Drop the text encoder during inference for real-time speed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <span class="tag">Slide 3 / 14 • Problem Statement</span>
+      <h2>Problem Statement</h2>
+      <div class="box">
+        <ul>
+          <li><strong>Closed-Set Limitation:</strong> Standard YOLO models (e.g., YOLOv8) cannot detect novel classes like <em>helmet</em> or <em>rickshaw</em> without collecting labeled data and retraining.</li>
+          <li><strong>Heavy Transformer Overhead:</strong> Existing open-vocabulary detectors such as <strong>Grounding DINO</strong> rely on heavy cross-modal transformer encoders per image, limiting throughput (~1.5 FPS on GPU, ~0.01 FPS on CPU).</li>
+          <li><strong>Core Challenge:</strong> Achieve <em>both</em> open-vocabulary generalization and real-time (&ge;30 FPS) inference on edge/cloud GPUs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <span class="tag">Slide 4 / 14 • Motivation</span>
+      <h2>Motivation</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Why Real-Time Open-Vocabulary Matters</h3>
+          <ul>
+            <li>Robotics, autonomous driving, and retail analytics encounter long-tail objects beyond 80 COCO categories.</li>
+            <li>Real-time video streams require &lt;35 ms end-to-end latency per frame.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Why We Benchmark Locally &amp; on T4</h3>
+          <ul>
+            <li>Verify if Ultralytics <code>v2</code> checkpoints reproduce CVPR 2024 accuracy.</li>
+            <li>Test the paper's central claim—<em>accurate AND fast</em>—against Grounding DINO-T and scaling up to 1,203 LVIS classes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <span class="tag">Slide 5 / 14 • Objectives</span>
+      <h2>Objectives &amp; Expected Outcomes</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Baseline Experiments</h3>
+          <ul>
+            <li><strong>Baseline A:</strong> Zero-shot COCO <code>val2017</code> AP / AP50 / AP75 for S, M, L vs. Paper Table 6.</li>
+            <li><strong>Baseline B:</strong> NVIDIA Tesla T4 latency &amp; FPS (forward + end-to-end).</li>
+            <li><strong>Baseline C:</strong> 12-image qualitative study across standard, fine-grained, and referring prompts.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Bonus Extensions</h3>
+          <ul>
+            <li><strong>Bonus 1:</strong> Head-to-head vs. <code>Grounding DINO-T</code>.</li>
+            <li><strong>Bonus 2:</strong> Prompt wording sensitivity study.</li>
+            <li><strong>Bonus 3:</strong> Vocabulary scaling (20 &rarr; 1,203 LVIS classes).</li>
+            <li><strong>Bonus 4:</strong> Interactive Gradio web demo (<code>app.py</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <span class="tag">Slide 6 / 14 • Methodology</span>
+      <h2>Proposed Methodology: RepVL-PAN &amp; Offline Reparameterization</h2>
+      <div class="arch-flow">
+        <div class="node">Input Image<br><small>640 &times; 640</small></div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">CSPDarknet Backbone<br><small>Multi-scale Visual Features</small></div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">RepVL-PAN Neck<br><small>Text-guided CSPLayer + I-Pooling</small></div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">Decoupled Head<br><small>Boxes + Region-Text Contrastive</small></div>
+      </div>
+      <div class="box">
+        <ul>
+          <li><strong>Frozen CLIP Text Encoder:</strong> Converts prompt phrases into semantic embeddings once.</li>
+          <li><strong>Offline Reparameterization:</strong> Text embeddings become fixed <code>1x1</code> conv weights before inference—zero text-encoder cost at runtime.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <span class="tag">Slide 7 / 14 • Experimental Setup</span>
+      <h2>Experimental Setup</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Models &amp; Inference Settings</h3>
+          <ul>
+            <li><strong>Checkpoints:</strong> <code>yolov8s-worldv2.pt</code>, <code>yolov8m-worldv2.pt</code>, <code>yolov8l-worldv2.pt</code></li>
+            <li><strong>Settings:</strong> <code>imgsz=640</code>, <code>conf=0.001</code>, <code>max_det=100</code>, <code>batch_size=1</code></li>
+            <li><strong>Metric:</strong> Official <code>pycocotools</code> bbox AP, AP50, AP75</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Hardware &amp; Scope</h3>
+          <ul>
+            <li><strong>GPU Speed (Baseline B):</strong> NVIDIA Tesla T4 (PyTorch 2.14.1, CUDA 13.0), 20 warm-up + 200 timed images, <code>torch.cuda.synchronize()</code>.</li>
+            <li><strong>Subsets (CPU-constrained):</strong> 50 COCO images (Baseline A), 5 images (Bonus 1), 15 images (Bonus 2 &amp; 3), 12 images (Baseline C).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <span class="tag">Slide 8 / 14 • Baseline A</span>
+      <h2>Baseline A: Zero-Shot COCO Accuracy vs. Paper (Table 6)</h2>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Our AP</th><th>Paper AP</th><th>Our AP50</th><th>Paper AP50</th><th>Our AP75</th><th>Paper AP75</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>YOLO-Worldv2-S</strong></td><td class="highlight">38.40</td><td>37.6</td><td>51.66</td><td>52.3</td><td>41.88</td><td>40.7</td></tr>
+          <tr><td><strong>YOLO-Worldv2-M</strong></td><td class="highlight">45.82</td><td>42.8</td><td>62.15</td><td>58.3</td><td>49.31</td><td>46.4</td></tr>
+          <tr><td><strong>YOLO-Worldv2-L</strong></td><td class="highlight">48.35</td><td>44.4</td><td>65.43</td><td>59.8</td><td>52.48</td><td>48.3</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Ultralytics <code>v2</code> checkpoints outperform CVPR 2024 <code>v1</code> paper baselines by +0.80 to +3.95 AP on the evaluated 50-image COCO <code>val2017</code> subset due to RepVL-PAN refinements and extra pre-training.</p>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <span class="tag">Slide 9 / 14 • Scale Breakdown &amp; Qualitative</span>
+      <h2>Object Scale Breakdown (AP_S / AP_M / AP_L) &amp; Qualitative</h2>
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead><tr><th>Model</th><th>AP_S</th><th>AP_M</th><th>AP_L</th></tr></thead>
+            <tbody>
+              <tr><td><strong>YOLO-Worldv2-S</strong></td><td>21.7</td><td>53.9</td><td>62.8</td></tr>
+              <tr><td><strong>YOLO-Worldv2-M</strong></td><td>31.1</td><td>66.6</td><td>65.6</td></tr>
+              <tr><td><strong>YOLO-Worldv2-L</strong></td><td>30.2</td><td>65.1</td><td>66.2</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Large objects score highest (62.8–66.2 AP); small objects (21.7–31.1 AP) remain challenging.</p>
+        </div>
+        <div>
+          <img class="fig" src="../figures/qualitative/01_bus_comparison.png" alt="Qualitative comparison" />
+          <p class="note">Baseline C: Standard vs. Fine-Grained vs. Referring prompt settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <span class="tag">Slide 10 / 14 • Baseline B</span>
+      <h2>Baseline B: NVIDIA Tesla T4 Speed Benchmark</h2>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Forward Mean &plusmn; Std (ms)</th><th>Forward FPS</th><th>End-to-End Mean &plusmn; Std (ms)</th><th>End-to-End FPS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>YOLO-Worldv2-S</strong></td><td>10.65 &plusmn; 2.72</td><td class="highlight">93.86</td><td>12.97 &plusmn; 2.83</td><td class="highlight">77.08</td></tr>
+          <tr><td><strong>YOLO-Worldv2-M</strong></td><td>17.70 &plusmn; 1.68</td><td class="highlight">56.50</td><td>20.00 &plusmn; 1.82</td><td class="highlight">50.00</td></tr>
+          <tr><td><strong>YOLO-Worldv2-L</strong></td><td>32.65 &plusmn; 3.00</td><td class="highlight">30.63</td><td>35.30 &plusmn; 3.17</td><td class="highlight">28.33</td></tr>
+        </tbody>
+      </table>
+      <p class="note">All models achieve real-time throughput (&gt;28 FPS end-to-end) in FP32 PyTorch without TensorRT. Preprocess + NMS adds a steady 2.3–2.7 ms/img. (Paper reported 52.0 FPS for L on V100.)</p>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide">
+      <span class="tag">Slide 11 / 14 • Bonus 1</span>
+      <h2>Bonus 1: YOLO-Worldv2-L vs. Grounding DINO-T</h2>
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead><tr><th>Model</th><th>AP</th><th>AP50</th><th>AP75</th><th>FPS (CPU)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>YOLO-Worldv2-L</strong></td><td class="highlight">53.49</td><td>61.24</td><td class="highlight">59.09</td><td class="highlight">0.40</td></tr>
+              <tr><td><strong>Grounding DINO-T</strong></td><td>50.52</td><td>63.84</td><td>54.78</td><td>0.01</td></tr>
+            </tbody>
+          </table>
+          <p class="note">5-image CPU subset (80 classes split into 4 chunks of 20 for Grounding DINO-T).</p>
+        </div>
+        <div>
+          <img class="fig" src="../figures/bonus1_accuracy_vs_speed.png" alt="Bonus 1 Accuracy vs Speed" />
+          <p class="note">YOLO-Worldv2-L scores +2.97 AP higher and runs ~40&times; faster (~2.47s vs. ~118.38s/img on CPU).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide">
+      <span class="tag">Slide 12 / 14 • Bonus 2 &amp; 3</span>
+      <h2>Bonus 2 &amp; 3: Prompt Wording &amp; Vocabulary Scaling</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Prompt Wording (15 Images, L)</h3>
+          <table>
+            <thead><tr><th>Style</th><th>Example</th><th>AP</th><th>AP50</th></tr></thead>
+            <tbody>
+              <tr><td><code>indefinite_article</code></td><td>"a car"</td><td class="highlight">53.72</td><td>68.70</td></tr>
+              <tr><td><code>bare_noun</code></td><td>"car"</td><td>52.62</td><td>67.50</td></tr>
+              <tr><td><code>photo_template</code></td><td>"a photo of a car"</td><td>51.64</td><td>68.13</td></tr>
+              <tr><td><code>compound_hint</code></td><td>"car, vehicle"</td><td>48.69</td><td>62.67</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>LVIS Vocab Scaling (15 Images, CPU)</h3>
+          <table>
+            <thead><tr><th>Vocab Size</th><th>AP</th><th>AP50</th><th>FPS (CPU)</th></tr></thead>
+            <tbody>
+              <tr><td>20</td><td>10.04</td><td>12.01</td><td class="highlight">0.42</td></tr>
+              <tr><td>80 (COCO)</td><td class="highlight">52.62</td><td>67.50</td><td class="highlight">0.42</td></tr>
+              <tr><td>200</td><td>49.94</td><td>63.12</td><td>0.41</td></tr>
+              <tr><td>1,203 (LVIS)</td><td>42.04</td><td>54.71</td><td>0.36</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="margin-top: 14px; text-align: center;">
+        <img class="fig" style="max-height: 210px;" src="../figures/bonus3_vocab_size.png" alt="Bonus 3 Vocabulary Size Scaling" />
+        <p class="note">60&times; vocabulary scaling (20 &rarr; 1,203 classes) keeps CPU FPS nearly flat (0.42 &rarr; 0.36 FPS).</p>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide">
+      <span class="tag">Slide 13 / 14 • Contributions &amp; Demo</span>
+      <h2>Individual Contributions &amp; Gradio Demo (Bonus 4)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Group 15 Contributions</h3>
+          <ul>
+            <li><strong>Saif Ullah Arshad (BSCS23065):</strong> Python environment, Ultralytics backend, Notebooks 01–03, Tesla T4 GPU benchmarks, Gradio app (<code>app.py</code>), GitHub repository.</li>
+            <li><strong>Okasha:</strong> Literature review, paper Table 6 vs. ours analysis, charts &amp; 14-slide deck design.</li>
+          </ul>
+        </div>
+        <div>
+          <img class="fig" src="../figures/demo/demo_1_bus.png" alt="Gradio Demo Output" />
+          <p class="note">Bonus 4: Interactive Gradio app using <code>yolov8s-worldv2.pt</code> on CPU.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide">
+      <span class="tag">Slide 14 / 14 • Conclusion &amp; Q&amp;A</span>
+      <h2>Conclusion, Limitations &amp; Q&amp;A</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Conclusions</h3>
+          <ul>
+            <li>Reproduced YOLO-World's core accuracy-speed trade-off: up to <strong>48.35 AP</strong> and <strong>77.08 FPS</strong> (S) / <strong>28.33 FPS</strong> (L) end-to-end on Tesla T4.</li>
+            <li>Confirmed ~40&times; speedup over Grounding DINO-T and near-constant FPS from 20 to 1,203 classes.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Honest Limitations</h3>
+          <ul>
+            <li>Ultralytics <code>v2</code> checkpoints differ from CVPR 2024 <code>v1</code> weights.</li>
+            <li>AP &amp; ablation studies used documented subsets (50 / 15 / 5 images) due to local CPU limits.</li>
+            <li>Referring phrases (e.g., <em>"the person in red"</em>) remain harder than noun prompts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="slideCounter">Slide 1 of 14</span>
+    <div class="controls">
+      <button id="prevBtn">&larr; Prev</button>
+      <button id="nextBtn">Next &rarr;</button>
+      <button id="fsBtn">Fullscreen</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("slideCounter");
+    const progressBar = document.getElementById("progressBar");
+    let idx = 0;
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      counter.textContent = `Slide ${idx + 1} of ${slides.length}`;
+      progressBar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+
+    document.getElementById("prevBtn").onclick = () => show(idx - 1);
+    document.getElementById("nextBtn").onclick = () => show(idx + 1);
+    document.getElementById("fsBtn").onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
+    });
+    show(0);
+  </script>
+</body>
+</html>
