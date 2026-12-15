@@ -161,6 +161,23 @@
     .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.2s; }
     .note { font-size: 0.85rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
     code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
+    @page { size: A4 landscape; margin: 10mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { height: auto; overflow: visible; background: var(--bg) !important; }
+      header, footer, .progress { display: none !important; }
+      .deck { display: block; padding: 0; }
+      .slide {
+        display: block !important;
+        max-height: none;
+        overflow: visible;
+        page-break-after: always;
+        break-after: page;
+        margin: 0 auto 12mm;
+        box-shadow: none;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
   </style>
 </head>
 <body>
@@ -538,6 +555,7 @@
       <button id="prevBtn">&larr; Prev</button>
       <button id="nextBtn">Next &rarr;</button>
       <button id="fsBtn">Fullscreen</button>
+      <button id="pdfBtn">Save PDF</button>
     </div>
   </footer>
 
@@ -560,6 +578,7 @@
       if (!document.fullscreenElement) document.documentElement.requestFullscreen();
       else document.exitFullscreen();
     };
+    document.getElementById("pdfBtn").onclick = () => window.print();
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
       if (e.key === "ArrowLeft") show(idx - 1);
