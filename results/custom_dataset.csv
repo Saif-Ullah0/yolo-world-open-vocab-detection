@@ -1,0 +1,5 @@
+image,source_file,prompts,num_detections,infer_time_s,class_counts
+01_lahore_street_day,Gemini_Generated_Image_87995fb543df4d06.jpeg,"auto rickshaw, motorbike, helmet, car, van, person",35,6.649,"car:4, helmet:2, motorbike:7, person:19, van:3"
+02_construction_site,Gemini_Generated_Image_87995fb543df4d06 (1).jpeg,"excavator, cement mixer, wheelbarrow, hard hat, safety vest, traffic cone, shovel, person",32,4.897,"hard hat:5, person:18, shovel:3, traffic cone:5, wheelbarrow:1"
+03_market_rickshaw,Gemini_Generated_Image_87995fb543df4d06 (2).jpeg,"auto rickshaw, motorbike, helmet, street cart, shopping bag, car, person",20,3.216,"auto rickshaw:1, car:2, helmet:2, motorbike:3, person:10, shopping bag:2"
+04_evening_intersection,Gemini_Generated_Image_87995fb543df4d06 (3).jpeg,"auto rickshaw, scooter, motorbike, car, traffic light, street light, person",35,5.408,"auto rickshaw:1, car:5, motorbike:6, person:18, street light:4, traffic light:1"

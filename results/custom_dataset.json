@@ -1,0 +1,1335 @@
+{
+  "model": "yolov8l-worldv2.pt",
+  "conf": 0.2,
+  "imgsz": 640,
+  "device_info": {
+    "os": "Windows 10",
+    "python_version": "3.13.3",
+    "processor": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "device": "cpu",
+    "device_name": "CPU (Intel64 Family 6 Model 94 Stepping 3, GenuineIntel)",
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null
+  },
+  "images": [
+    {
+      "tag": "01_lahore_street_day",
+      "source_file": "Gemini_Generated_Image_87995fb543df4d06.jpeg",
+      "prompts": [
+        "auto rickshaw",
+        "motorbike",
+        "helmet",
+        "car",
+        "van",
+        "person"
+      ],
+      "num_detections": 35,
+      "infer_time_s": 6.649,
+      "class_counts": {
+        "person": 19,
+        "motorbike": 7,
+        "car": 4,
+        "helmet": 2,
+        "van": 3
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.9261,
+          "bbox_xyxy": [
+            932.9,
+            358.9,
+            1084.5,
+            644.1
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.902,
+          "bbox_xyxy": [
+            548.0,
+            356.7,
+            642.9,
+            525.2
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.8989,
+          "bbox_xyxy": [
+            745.2,
+            455.0,
+            871.7,
+            646.7
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.8937,
+          "bbox_xyxy": [
+            98.8,
+            460.3,
+            221.6,
+            649.9
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8882,
+          "bbox_xyxy": [
+            744.4,
+            361.5,
+            868.4,
+            586.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8712,
+          "bbox_xyxy": [
+            24.4,
+            356.5,
+            77.8,
+            480.3
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.8575,
+          "bbox_xyxy": [
+            928.3,
+            461.4,
+            1076.1,
+            668.3
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.8385,
+          "bbox_xyxy": [
+            1037.9,
+            424.6,
+            1152.0,
+            595.4
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.826,
+          "bbox_xyxy": [
+            491.6,
+            372.0,
+            574.8,
+            505.8
+          ]
+        },
+        {
+          "class": "helmet",
+          "confidence": 0.8182,
+          "bbox_xyxy": [
+            974.8,
+            359.1,
+            1018.1,
+            411.1
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8114,
+          "bbox_xyxy": [
+            274.6,
+            376.1,
+            381.2,
+            453.2
+          ]
+        },
+        {
+          "class": "van",
+          "confidence": 0.7889,
+          "bbox_xyxy": [
+            203.8,
+            323.1,
+            500.8,
+            709.9
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7835,
+          "bbox_xyxy": [
+            816.2,
+            355.2,
+            880.6,
+            543.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7711,
+          "bbox_xyxy": [
+            113.2,
+            367.5,
+            253.8,
+            602.8
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.7539,
+          "bbox_xyxy": [
+            678.2,
+            414.1,
+            744.3,
+            520.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7519,
+          "bbox_xyxy": [
+            1069.3,
+            344.9,
+            1117.7,
+            443.3
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.7402,
+          "bbox_xyxy": [
+            104.0,
+            373.6,
+            190.0,
+            453.5
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7252,
+          "bbox_xyxy": [
+            675.6,
+            358.5,
+            747.1,
+            494.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6912,
+          "bbox_xyxy": [
+            1113.9,
+            337.2,
+            1152.0,
+            438.4
+          ]
+        },
+        {
+          "class": "helmet",
+          "confidence": 0.6908,
+          "bbox_xyxy": [
+            780.9,
+            362.0,
+            821.6,
+            410.5
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.6766,
+          "bbox_xyxy": [
+            873.3,
+            376.9,
+            1127.0,
+            561.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6652,
+          "bbox_xyxy": [
+            1051.1,
+            342.3,
+            1079.9,
+            405.9
+          ]
+        },
+        {
+          "class": "van",
+          "confidence": 0.6634,
+          "bbox_xyxy": [
+            575.7,
+            326.5,
+            677.6,
+            465.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6265,
+          "bbox_xyxy": [
+            1017.1,
+            351.4,
+            1053.2,
+            389.1
+          ]
+        },
+        {
+          "class": "van",
+          "confidence": 0.5461,
+          "bbox_xyxy": [
+            800.5,
+            346.9,
+            921.5,
+            424.4
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5397,
+          "bbox_xyxy": [
+            921.0,
+            354.1,
+            945.2,
+            380.3
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.3733,
+          "bbox_xyxy": [
+            516.3,
+            361.3,
+            579.4,
+            400.1
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.333,
+          "bbox_xyxy": [
+            740.9,
+            362.2,
+            766.0,
+            405.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.3131,
+          "bbox_xyxy": [
+            744.7,
+            377.9,
+            784.4,
+            462.8
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.313,
+          "bbox_xyxy": [
+            204.3,
+            324.2,
+            502.5,
+            710.9
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2948,
+          "bbox_xyxy": [
+            65.3,
+            368.7,
+            86.3,
+            419.3
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2831,
+          "bbox_xyxy": [
+            909.3,
+            346.8,
+            922.7,
+            368.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2315,
+          "bbox_xyxy": [
+            990.0,
+            346.1,
+            1010.1,
+            363.6
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2308,
+          "bbox_xyxy": [
+            683.0,
+            356.2,
+            702.0,
+            390.4
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.2272,
+          "bbox_xyxy": [
+            0.0,
+            398.6,
+            14.5,
+            466.8
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "02_construction_site",
+      "source_file": "Gemini_Generated_Image_87995fb543df4d06 (1).jpeg",
+      "prompts": [
+        "excavator",
+        "cement mixer",
+        "wheelbarrow",
+        "hard hat",
+        "safety vest",
+        "traffic cone",
+        "shovel",
+        "person"
+      ],
+      "num_detections": 32,
+      "infer_time_s": 4.897,
+      "class_counts": {
+        "person": 18,
+        "traffic cone": 5,
+        "shovel": 3,
+        "wheelbarrow": 1,
+        "hard hat": 5
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.9417,
+          "bbox_xyxy": [
+            706.4,
+            446.1,
+            833.4,
+            778.5
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9346,
+          "bbox_xyxy": [
+            448.9,
+            449.1,
+            579.1,
+            710.4
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9204,
+          "bbox_xyxy": [
+            824.4,
+            484.9,
+            948.5,
+            830.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9182,
+          "bbox_xyxy": [
+            641.2,
+            273.3,
+            727.6,
+            510.5
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.9107,
+          "bbox_xyxy": [
+            115.8,
+            319.4,
+            181.5,
+            580.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8931,
+          "bbox_xyxy": [
+            855.2,
+            271.0,
+            939.5,
+            466.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8919,
+          "bbox_xyxy": [
+            1010.2,
+            187.1,
+            1087.6,
+            399.4
+          ]
+        },
+        {
+          "class": "traffic cone",
+          "confidence": 0.8914,
+          "bbox_xyxy": [
+            555.9,
+            255.2,
+            605.4,
+            335.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8761,
+          "bbox_xyxy": [
+            457.9,
+            65.3,
+            519.1,
+            185.6
+          ]
+        },
+        {
+          "class": "traffic cone",
+          "confidence": 0.8753,
+          "bbox_xyxy": [
+            746.4,
+            213.1,
+            778.9,
+            282.9
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8737,
+          "bbox_xyxy": [
+            410.2,
+            68.5,
+            456.8,
+            186.5
+          ]
+        },
+        {
+          "class": "traffic cone",
+          "confidence": 0.8613,
+          "bbox_xyxy": [
+            846.5,
+            199.1,
+            879.4,
+            266.4
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8609,
+          "bbox_xyxy": [
+            775.9,
+            176.7,
+            841.5,
+            321.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.842,
+          "bbox_xyxy": [
+            95.7,
+            79.0,
+            156.9,
+            221.9
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8297,
+          "bbox_xyxy": [
+            312.3,
+            57.1,
+            345.9,
+            171.4
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8216,
+          "bbox_xyxy": [
+            1095.8,
+            78.9,
+            1134.0,
+            187.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.805,
+          "bbox_xyxy": [
+            516.6,
+            93.9,
+            583.7,
+            225.3
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8024,
+          "bbox_xyxy": [
+            63.3,
+            90.1,
+            106.9,
+            215.1
+          ]
+        },
+        {
+          "class": "shovel",
+          "confidence": 0.7899,
+          "bbox_xyxy": [
+            987.9,
+            271.3,
+            1025.4,
+            382.0
+          ]
+        },
+        {
+          "class": "shovel",
+          "confidence": 0.7551,
+          "bbox_xyxy": [
+            168.1,
+            425.4,
+            204.8,
+            576.3
+          ]
+        },
+        {
+          "class": "traffic cone",
+          "confidence": 0.7376,
+          "bbox_xyxy": [
+            246.9,
+            78.7,
+            275.7,
+            133.3
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6912,
+          "bbox_xyxy": [
+            703.7,
+            0.0,
+            728.9,
+            40.5
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6757,
+          "bbox_xyxy": [
+            362.4,
+            243.7,
+            459.1,
+            425.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.453,
+          "bbox_xyxy": [
+            917.2,
+            0.0,
+            937.7,
+            42.9
+          ]
+        },
+        {
+          "class": "wheelbarrow",
+          "confidence": 0.4258,
+          "bbox_xyxy": [
+            354.1,
+            568.1,
+            511.1,
+            716.7
+          ]
+        },
+        {
+          "class": "traffic cone",
+          "confidence": 0.3929,
+          "bbox_xyxy": [
+            374.6,
+            123.7,
+            391.6,
+            156.0
+          ]
+        },
+        {
+          "class": "hard hat",
+          "confidence": 0.3021,
+          "bbox_xyxy": [
+            798.9,
+            176.3,
+            823.2,
+            197.2
+          ]
+        },
+        {
+          "class": "hard hat",
+          "confidence": 0.2692,
+          "bbox_xyxy": [
+            449.0,
+            450.7,
+            488.4,
+            492.6
+          ]
+        },
+        {
+          "class": "hard hat",
+          "confidence": 0.2608,
+          "bbox_xyxy": [
+            1036.2,
+            187.5,
+            1067.9,
+            211.2
+          ]
+        },
+        {
+          "class": "hard hat",
+          "confidence": 0.2453,
+          "bbox_xyxy": [
+            746.9,
+            446.7,
+            796.9,
+            482.4
+          ]
+        },
+        {
+          "class": "hard hat",
+          "confidence": 0.2101,
+          "bbox_xyxy": [
+            896.5,
+            271.4,
+            926.6,
+            294.5
+          ]
+        },
+        {
+          "class": "shovel",
+          "confidence": 0.2083,
+          "bbox_xyxy": [
+            697.2,
+            588.7,
+            877.9,
+            696.0
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "03_market_rickshaw",
+      "source_file": "Gemini_Generated_Image_87995fb543df4d06 (2).jpeg",
+      "prompts": [
+        "auto rickshaw",
+        "motorbike",
+        "helmet",
+        "street cart",
+        "shopping bag",
+        "car",
+        "person"
+      ],
+      "num_detections": 20,
+      "infer_time_s": 3.216,
+      "class_counts": {
+        "person": 10,
+        "shopping bag": 2,
+        "helmet": 2,
+        "motorbike": 3,
+        "car": 2,
+        "auto rickshaw": 1
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.9434,
+          "bbox_xyxy": [
+            844.3,
+            255.9,
+            972.9,
+            588.4
+          ]
+        },
+        {
+          "class": "shopping bag",
+          "confidence": 0.9418,
+          "bbox_xyxy": [
+            935.3,
+            443.6,
+            982.1,
+            543.5
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.916,
+          "bbox_xyxy": [
+            138.2,
+            257.3,
+            289.8,
+            533.8
+          ]
+        },
+        {
+          "class": "helmet",
+          "confidence": 0.8854,
+          "bbox_xyxy": [
+            166.2,
+            257.6,
+            240.9,
+            323.1
+          ]
+        },
+        {
+          "class": "shopping bag",
+          "confidence": 0.883,
+          "bbox_xyxy": [
+            829.0,
+            439.0,
+            870.4,
+            533.3
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.8762,
+          "bbox_xyxy": [
+            218.3,
+            271.7,
+            346.2,
+            526.0
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.8545,
+          "bbox_xyxy": [
+            101.7,
+            382.6,
+            347.8,
+            611.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7496,
+          "bbox_xyxy": [
+            976.8,
+            292.8,
+            1018.0,
+            405.1
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.71,
+          "bbox_xyxy": [
+            0.0,
+            346.3,
+            49.1,
+            499.5
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.6784,
+          "bbox_xyxy": [
+            805.5,
+            332.8,
+            842.4,
+            376.6
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6667,
+          "bbox_xyxy": [
+            961.5,
+            296.7,
+            984.4,
+            380.2
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5119,
+          "bbox_xyxy": [
+            331.4,
+            293.0,
+            360.7,
+            345.1
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.468,
+          "bbox_xyxy": [
+            0.0,
+            295.3,
+            175.1,
+            451.7
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.4239,
+          "bbox_xyxy": [
+            841.6,
+            300.7,
+            905.8,
+            390.1
+          ]
+        },
+        {
+          "class": "auto rickshaw",
+          "confidence": 0.4116,
+          "bbox_xyxy": [
+            323.2,
+            211.7,
+            805.9,
+            766.1
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.3648,
+          "bbox_xyxy": [
+            811.5,
+            302.8,
+            843.8,
+            363.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.3316,
+          "bbox_xyxy": [
+            345.0,
+            258.7,
+            371.0,
+            315.0
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.3158,
+          "bbox_xyxy": [
+            1013.9,
+            298.0,
+            1033.4,
+            348.6
+          ]
+        },
+        {
+          "class": "helmet",
+          "confidence": 0.2505,
+          "bbox_xyxy": [
+            231.1,
+            270.7,
+            273.7,
+            311.6
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2043,
+          "bbox_xyxy": [
+            802.2,
+            306.4,
+            817.9,
+            359.7
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "04_evening_intersection",
+      "source_file": "Gemini_Generated_Image_87995fb543df4d06 (3).jpeg",
+      "prompts": [
+        "auto rickshaw",
+        "scooter",
+        "motorbike",
+        "car",
+        "traffic light",
+        "street light",
+        "person"
+      ],
+      "num_detections": 35,
+      "infer_time_s": 5.408,
+      "class_counts": {
+        "car": 5,
+        "street light": 4,
+        "person": 18,
+        "motorbike": 6,
+        "auto rickshaw": 1,
+        "traffic light": 1
+      },
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.9078,
+          "bbox_xyxy": [
+            946.7,
+            515.4,
+            1151.7,
+            612.1
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.8526,
+          "bbox_xyxy": [
+            668.3,
+            505.0,
+            746.5,
+            556.0
+          ]
+        },
+        {
+          "class": "street light",
+          "confidence": 0.7735,
+          "bbox_xyxy": [
+            81.2,
+            66.0,
+            226.1,
+            568.1
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.7584,
+          "bbox_xyxy": [
+            902.2,
+            511.6,
+            930.9,
+            591.6
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.7567,
+          "bbox_xyxy": [
+            253.4,
+            529.2,
+            328.7,
+            576.6
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.7514,
+          "bbox_xyxy": [
+            388.6,
+            511.4,
+            525.1,
+            574.2
+          ]
+        },
+        {
+          "class": "street light",
+          "confidence": 0.7195,
+          "bbox_xyxy": [
+            594.3,
+            315.6,
+            681.3,
+            523.3
+          ]
+        },
+        {
+          "class": "street light",
+          "confidence": 0.7063,
+          "bbox_xyxy": [
+            733.7,
+            376.9,
+            795.3,
+            500.6
+          ]
+        },
+        {
+          "class": "auto rickshaw",
+          "confidence": 0.7027,
+          "bbox_xyxy": [
+            761.4,
+            501.1,
+            816.1,
+            560.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6955,
+          "bbox_xyxy": [
+            863.2,
+            507.3,
+            892.1,
+            589.5
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.6757,
+          "bbox_xyxy": [
+            366.0,
+            539.9,
+            411.0,
+            600.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.6721,
+          "bbox_xyxy": [
+            365.4,
+            511.1,
+            412.8,
+            587.6
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.6681,
+          "bbox_xyxy": [
+            562.7,
+            529.8,
+            596.7,
+            568.9
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5777,
+          "bbox_xyxy": [
+            170.2,
+            513.0,
+            185.9,
+            562.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5724,
+          "bbox_xyxy": [
+            182.8,
+            517.5,
+            202.1,
+            567.1
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5423,
+          "bbox_xyxy": [
+            205.3,
+            513.1,
+            221.0,
+            564.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5212,
+          "bbox_xyxy": [
+            88.3,
+            516.1,
+            110.7,
+            538.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5171,
+          "bbox_xyxy": [
+            1125.2,
+            506.0,
+            1150.3,
+            548.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.514,
+          "bbox_xyxy": [
+            1093.8,
+            486.4,
+            1115.5,
+            531.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.5135,
+          "bbox_xyxy": [
+            564.8,
+            508.7,
+            595.6,
+            561.5
+          ]
+        },
+        {
+          "class": "traffic light",
+          "confidence": 0.511,
+          "bbox_xyxy": [
+            608.6,
+            422.5,
+            621.7,
+            460.6
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.4745,
+          "bbox_xyxy": [
+            276.4,
+            511.0,
+            312.5,
+            564.4
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.4495,
+          "bbox_xyxy": [
+            1076.3,
+            486.1,
+            1095.2,
+            521.9
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.441,
+          "bbox_xyxy": [
+            1124.7,
+            613.7,
+            1152.0,
+            801.5
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.3743,
+          "bbox_xyxy": [
+            223.8,
+            532.4,
+            255.6,
+            561.2
+          ]
+        },
+        {
+          "class": "street light",
+          "confidence": 0.3741,
+          "bbox_xyxy": [
+            764.3,
+            378.7,
+            794.9,
+            499.7
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.3509,
+          "bbox_xyxy": [
+            1116.5,
+            476.0,
+            1138.1,
+            527.6
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.3456,
+          "bbox_xyxy": [
+            0.1,
+            512.4,
+            132.3,
+            566.8
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.3347,
+          "bbox_xyxy": [
+            362.5,
+            508.7,
+            376.8,
+            551.5
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.3007,
+          "bbox_xyxy": [
+            1039.8,
+            491.9,
+            1055.3,
+            518.4
+          ]
+        },
+        {
+          "class": "motorbike",
+          "confidence": 0.2966,
+          "bbox_xyxy": [
+            312.0,
+            518.9,
+            356.4,
+            555.7
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.2677,
+          "bbox_xyxy": [
+            741.3,
+            505.3,
+            765.5,
+            543.0
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2528,
+          "bbox_xyxy": [
+            610.9,
+            505.8,
+            623.8,
+            544.1
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2446,
+          "bbox_xyxy": [
+            108.0,
+            517.2,
+            123.9,
+            540.4
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.2375,
+          "bbox_xyxy": [
+            222.5,
+            512.9,
+            242.5,
+            554.1
+          ]
+        }
+      ]
+    }
+  ]
+}
